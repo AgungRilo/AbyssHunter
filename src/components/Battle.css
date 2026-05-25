@@ -1,0 +1,277 @@
+.battle-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: var(--dungeon-bg, #050510);
+  min-height: 100%;
+}
+
+.battle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.battle-dungeon { font-size: 0.85rem; color: var(--color-text-dim); }
+.battle-floor {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1rem;
+  color: var(--color-primary);
+}
+
+.battle-arena {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 1.5rem 0.5rem;
+  background: rgba(0,0,0,0.3);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+  min-height: 180px;
+  position: relative;
+}
+
+.combatant { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+
+.enemy-sprite {
+  font-size: 3.5rem;
+  animation: enemyFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px rgba(255,80,80,0.5));
+}
+
+.enemy-sprite.boss {
+  font-size: 4.5rem;
+  animation: bossFloat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(255,200,0,0.7));
+}
+
+.player-sprite {
+  font-size: 3rem;
+  animation: playerFloat 2.5s ease-in-out infinite reverse;
+  filter: drop-shadow(0 0 12px rgba(0,212,255,0.5));
+}
+
+@keyframes enemyFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes bossFloat {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+@keyframes playerFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.combatant-name { font-size: 0.8rem; color: #fff; font-weight: 600; text-align: center; }
+
+.hp-bar-wrap {
+  width: 100px;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hp-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.enemy-hp { background: linear-gradient(90deg, #ef5350, #ff8a65); }
+.player-hp { background: linear-gradient(90deg, #26c6da, #00e5ff); }
+
+.hp-label { font-size: 0.65rem; color: var(--color-text-dim); }
+
+.vs-text {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.battle-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-attack {
+  padding: 0.7rem 1.5rem;
+  background: linear-gradient(135deg, #ff006e, #c9004e);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.15s;
+  box-shadow: 0 4px 15px rgba(255,0,110,0.4);
+}
+.btn-attack:hover:not(:disabled) { transform: scale(1.05); }
+.btn-attack:active:not(:disabled) { transform: scale(0.97); }
+.btn-attack:disabled { opacity: 0.4; cursor: default; }
+
+.btn-auto {
+  padding: 0.7rem 1.2rem;
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  border-radius: 10px;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+.btn-auto.active {
+  background: var(--color-primary);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0,212,255,0.5);
+}
+
+.btn-exit {
+  padding: 0.6rem 1rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--color-text-dim);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-exit:hover { border-color: #ef5350; color: #ef5350; }
+
+.floor-cleared {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0,255,150,0.08);
+  border: 1px solid rgba(0,255,150,0.3);
+  border-radius: 10px;
+  padding: 0.8rem 1.5rem;
+  animation: popIn 0.3s ease;
+}
+
+.cleared-text {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.1rem;
+  color: #69f0ae;
+}
+
+.rewards-preview { font-size: 0.8rem; color: var(--color-text-dim); }
+
+.btn-next {
+  padding: 0.5rem 1.2rem;
+  background: linear-gradient(135deg, #69f0ae, #00c853);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-next:hover { box-shadow: 0 0 15px rgba(0,200,83,0.5); transform: scale(1.05); }
+
+.dungeon-complete {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.1rem;
+  color: #ffd60a;
+  text-shadow: 0 0 15px #ffd60a;
+}
+
+.player-died {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  animation: popIn 0.3s ease;
+}
+.died-text {
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.2rem;
+  color: #ef5350;
+  text-shadow: 0 0 15px rgba(239,83,80,0.5);
+}
+.died-sub { font-size: 0.75rem; color: var(--color-text-dim); }
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 0.8rem;
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+}
+.speed-label { font-size: 0.8rem; color: var(--color-text-dim); white-space: nowrap; }
+.speed-slider {
+  flex: 1;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.battle-log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem;
+  background: rgba(0,0,0,0.4);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.05);
+  max-height: 180px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.log-line {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  transition: color 0.3s;
+}
+.log-line.latest { color: rgba(255,255,255,0.9); }
+
+.loot-splash {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  animation: lootPop 1.5s ease forwards;
+  z-index: 999;
+  pointer-events: none;
+}
+.loot-splash.rarity-mythic { color: #ef5350; text-shadow: 0 0 20px #ef5350; }
+.loot-splash.rarity-legendary { color: #ffa726; text-shadow: 0 0 20px #ffa726; }
+.loot-splash.rarity-epic { color: #ab47bc; text-shadow: 0 0 20px #ab47bc; }
+.loot-splash.rarity-rare { color: #42a5f5; text-shadow: 0 0 15px #42a5f5; }
+.loot-splash.rarity-common { color: #9e9e9e; }
+
+@keyframes lootPop {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.5) translateY(0); }
+  30% { opacity: 1; transform: translateX(-50%) scale(1.2) translateY(-10px); }
+  70% { opacity: 1; transform: translateX(-50%) scale(1) translateY(-20px); }
+  100% { opacity: 0; transform: translateX(-50%) scale(0.8) translateY(-40px); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
